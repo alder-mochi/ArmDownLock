@@ -1,8 +1,8 @@
-# 侧位自动锁屏（垂手锁屏）· ArmDownLock 0.1.0
+# 侧位自动锁屏 · ArmDownLock 0.1.0
 
-面向用户提供的小米 15 / HyperOS 4.0.5.0 / Android 17 环境的 LSPosed 模块原型。
-**模块源码已完成，核心姿态算法已通过 14 项 JVM 测试；尚未编译 APK 或连接真机测试。**
-当前编写环境未提供 Android SDK、ADB 和用户本地手机。请在可访问本地 ADB 的电脑中完成构建及真机验证。
+检测手机姿态、垂手时自动息屏的 LSPosed 模块，正式版 v0.1.0。
+在小米 15 / HyperOS 4.0.5.0 / Android 17 环境下开发，核心姿态算法已通过 14 项 JVM 测试。
+安装包见 [Releases](https://github.com/Ada503/ArmDownLock/releases)，也可按下方步骤自行构建。
 
 ## 功能
 
@@ -24,12 +24,12 @@
    ```powershell
    .\build.ps1
    ```
-   脚本会检查本地 SDK/JDK，并在需要时从 Gradle 官网获取经过 SHA-256 校验的 Gradle 8.9，然后构建调试 APK。请确保运行电脑允许访问 Gradle、Google Maven、Maven Central、Xposed API 官方仓库。
-4. 成功后得到 `ArmDownLock-0.1.0-debug.apk`。也可直接用 Android Studio 导入整个项目，设置 Gradle 8.9 和 JDK 17/21，再执行 Build APK。熟悉 Gradle 的用户可执行 `gradle :app:assembleDebug`，输出位于 `app/build/outputs/apk/debug/app-debug.apk`。
+   脚本会检查本地 SDK/JDK，并在需要时从 Gradle 官网获取经过 SHA-256 校验的 Gradle 8.9，然后构建 APK。请确保运行电脑允许访问 Gradle、Google Maven、Maven Central、Xposed API 官方仓库。
+4. 成功后得到 `ArmDownLock-0.1.0.apk`。也可直接用 Android Studio 导入整个项目，设置 Gradle 8.9 和 JDK 17/21，再执行 Build APK。熟悉 Gradle 的用户可执行 `gradle :app:assembleDebug`，输出位于 `app/build/outputs/apk/debug/app-debug.apk`。
 
 若系统限制执行 PowerShell 脚本，使用 Android Studio 构建，或审阅脚本后按本机策略执行；不需要关闭系统安全功能。
 
-## 真机安装、调试
+## 安装与使用
 
 1. 在连接手机的电脑上确认 ADB 连接：
    ```powershell
@@ -42,10 +42,10 @@
 2. 在 LSPosed 管理器确认框架正常运行，支持该 Android 17 / HyperOS 版本与 legacy Xposed API。不要为了此模块盲目替换当前可用框架。
 3. 编译后安装（此命令不会自动执行）：
    ```powershell
-   adb install -r .\ArmDownLock-0.1.0-debug.apk
+   adb install -r .\ArmDownLock-0.1.0.apk
    ```
-4. LSPosed → 模块 → 垂手锁屏 → 启用模块。检查推荐作用域仅为「系统界面 / com.android.systemui」。若管理器未自动选中，手动只勾选这一项。重启手机以让系统界面加载 Hook。
-5. 打开「垂手锁屏」设置，点击校准正常看屏姿态、校准自然垂手姿态，各自等待 3 秒准备与 2 秒静止采样，振动表示完成或提示重试。按自己的日常持握习惯校准。两姿态的重力方向差值必须至少 35°。
+4. LSPosed → 模块 → 侧位自动锁屏 → 启用模块。检查推荐作用域仅为「系统界面 / com.android.systemui」。若管理器未自动选中，手动只勾选这一项。重启手机以让系统界面加载 Hook。
+5. 打开「侧位自动锁屏」设置，点击校准正常看屏姿态、校准自然垂手姿态，各自等待 3 秒准备与 2 秒静止采样，振动表示完成或提示重试。按自己的日常持握习惯校准。两姿态的重力方向差值必须至少 35°。
 6. 打开「启用自动姿态检测」，先保留测试模式，退出设置。在亮屏状态正常拿起看屏至少一秒，再自然下垂并停留一秒；回到模块，查看诊断中是否出现「测试成功」。建议重复 5–10 次，并测试普通看屏、走路、横竖屏切换、桌面取放。
 7. 测试结果理想再关掉「测试模式」。在手机系统设置中搜索「抬手亮屏」并启用（HyperOS 菜单位置可能随版本变化）。若要求息屏即锁定，检查系统锁屏延时/电源键立即锁定设置。
 8. 诊断若未显示「系统界面连接正常」，请查看 LSPosed 日志中 ArmDownLock 关键字。若系统界面缺少 DEVICE_POWER 权限、隐藏电源方法不兼容或配置读取失败，模块不执行锁屏。不要擅自添加其他系统进程作用域。

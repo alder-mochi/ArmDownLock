@@ -65,7 +65,7 @@ public final class SettingsActivity extends Activity implements SensorEventListe
             v.setPadding(bars.left,bars.top,bars.right,bars.bottom); return insets;
         });
 
-        text("垂手锁屏",28,0xff172a42);
+        text("侧位自动锁屏",28,0xff172a42);
         text("下垂姿态检测 · 保留 HyperOS 抬手亮屏",15,0xff526578);
         space(14);
         enabled=new Switch(this); enabled.setText("启用自动姿态检测"); add(enabled);
