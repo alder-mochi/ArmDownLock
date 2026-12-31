@@ -1,0 +1,15 @@
+PASS wake in lowered posture never locks
+PASS normal viewing never locks
+PASS brief tilt does not lock
+PASS return to viewing cancels dwell
+PASS raised-to-lowered transition locks after dwell
+PASS same pose does not lock again
+PASS face-up posture does not match target
+PASS unrelated pose does not lock
+PASS expired arm window does not lock
+PASS sensor gap cancels partial dwell and arm
+PASS wake grace prevents immediate lock
+PASS nearly identical calibration is rejected
+PASS invalid acceleration ignored
+PASS gravity sensor accepted
+All 14 checks passed.
